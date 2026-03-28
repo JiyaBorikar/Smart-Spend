@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+
+# Database
+*.db
+*.sqlite
+instance/
+
+# Node
+node_modules/
+
+# Env
+.env
+
+# Logs
+*.log
