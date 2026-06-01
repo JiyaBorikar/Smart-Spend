@@ -4,6 +4,7 @@ import React,
   useState
 }
 from "react";
+import { toast } from "react-toastify";
 
 import Sidebar from "./Sidebar";
 
@@ -42,8 +43,43 @@ function Alerts() {
           await res.json();
 
         setAlerts(
-          data.alerts || []
-        );
+  data.alerts || []
+);
+
+// SHOW TOAST FOR EACH ALERT
+
+(data.alerts || []).forEach(
+  (alert) => {
+
+    toast.error(
+      alert.message,
+      {
+
+        position: "top-right",
+
+        autoClose: 5000,
+
+        closeOnClick: true,
+
+        pauseOnHover: true,
+
+        draggable: true,
+
+        style: {
+
+          background: "#f97316",
+
+          color: "white",
+
+          borderRadius: "12px"
+
+        }
+
+      }
+    );
+
+  }
+);
 
       }
 

@@ -2,6 +2,8 @@ import React,
 { useState }
 from "react";
 
+import { toast } from "react-toastify";
+
 function AddIncomeModal({
   onClose,
   refreshIncome
@@ -59,7 +61,18 @@ function AddIncomeModal({
 
       refreshIncome();
 
-      onClose();
+toast.success(
+  "Income added successfully!",
+  {
+    style: {
+      background: "#f97316",
+      color: "white",
+      borderRadius: "12px"
+    }
+  }
+);
+
+onClose();
 
     };
 

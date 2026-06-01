@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { toast } from "react-toastify";
 
 function AddBudgetModal({
   onClose,
@@ -6,8 +7,8 @@ function AddBudgetModal({
   month
 }) {
 
-  const [category, setCategory] =
-    useState("");
+const [category, setCategory] =
+  useState("Food");
 
   const [amount, setAmount] =
     useState("");
@@ -41,7 +42,16 @@ function AddBudgetModal({
       );
 
       refreshBudgets();
-
+        toast.success(
+  "Budget added successfully!",
+  {
+    style: {
+      background: "#f97316",
+      color: "white",
+      borderRadius: "12px"
+    }
+  }
+);
       onClose();
     };
 
@@ -123,24 +133,36 @@ function AddBudgetModal({
         </label>
 
         <select
-          className="form-control mt-2"
-          value={category}
-          onChange={(e) =>
-            setCategory(e.target.value)
-          }
-        >
+  className="form-control mt-2"
 
-          <option>Food</option>
+  value={category}
 
-          <option>Transport</option>
+  onChange={(e) =>
+    setCategory(e.target.value)
+  }
+>
 
-          <option>Shopping</option>
+  <option value="Food">
+    Food
+  </option>
 
-          <option>Bills</option>
+  <option value="Transport">
+    Transport
+  </option>
 
-          <option>Entertainment</option>
+  <option value="Shopping">
+    Shopping
+  </option>
 
-        </select>
+  <option value="Bills">
+    Bills
+  </option>
+
+  <option value="Entertainment">
+    Entertainment
+  </option>
+
+</select>
 
         {/* AMOUNT */}
 

@@ -4,12 +4,21 @@ from flask_cors import CORS
 from datetime import datetime
 from models import Budget
 from models import Goal
+from flask_mail import Mail, Message
+
+from flask import jsonify, request
 
 app = Flask(__name__)
 CORS(app)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+app.config['MAIL_SERVER'] = 'smtp.gmail.com'
+app.config['MAIL_PORT'] = 587
+app.config['MAIL_USE_TLS'] = True
+app.config['MAIL_USERNAME'] = 'jiyaborikar16@gmail.com'
+app.config['MAIL_PASSWORD'] = 'hiqgztjracogatab'
 
+mail = Mail(app)
 # Initialize database
 db.init_app(app)
 
@@ -341,15 +350,31 @@ def get_budgets(user_id, month):
 
     for b in budgets:
 
-        # Calculate spent amount
         expenses = Expense.query.filter_by(
-            user_id=user_id,
-            category=b.category
+            user_id=user_id
         ).all()
 
-        spent = sum(
-            e.amount for e in expenses
-        )
+        spent = 0
+
+        for e in expenses:
+
+            expense_month = (
+                e.date.strftime("%Y-%m")
+            )
+
+            if (
+
+                e.category.strip().lower()
+                ==
+                b.category.strip().lower()
+
+            ) and (
+
+                expense_month == month
+
+            ):
+
+                spent = e.amount
 
         percent = (
             (spent / b.amount) * 100
@@ -376,7 +401,6 @@ def get_budgets(user_id, month):
         })
 
     return jsonify(result)
-
 @app.route('/add-goal', methods=['POST'])
 def add_goal():
 
@@ -805,6 +829,60 @@ def spending_trend(user_id):
     ]
 
     return jsonify(result) 
+
+@app.route('/forgot-password', methods=['POST'])
+def forgot_password():
+
+    data = request.json
+    email = data['email']
+
+    reset_link = f"http://localhost:3000/reset-password/{email}"
+
+    msg = Message(
+        "SmartSpend Password Reset",
+        sender=app.config['MAIL_USERNAME'],
+        recipients=[email]
+    )
+
+    msg.body = f"""
+Click the link below to reset your password:
+
+{reset_link}
+"""
+
+    mail.send(msg)
+
+    return jsonify({
+        "message": "Reset email sent"
+    })
+       
+@app.route('/reset-password', methods=['POST'])
+def reset_password():
+
+    data = request.json
+
+    email = data['email']
+    new_password = data['newPassword']
+
+    user = User.query.filter_by(
+        email=email
+    ).first()
+
+    if not user:
+
+        return jsonify({
+            "message": "User not found"
+        }), 404
+
+    # UPDATE PASSWORD
+
+    user.password = new_password
+
+    db.session.commit()
+
+    return jsonify({
+        "message": "Password updated successfully"
+    })
     
 if __name__ == '__main__':
     with app.app_context():

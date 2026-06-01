@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { toast } from "react-toastify";
 
 function AddExpenseModal({
   onClose,
@@ -62,7 +63,18 @@ function AddExpenseModal({
 
         refreshExpenses();
 
-        onClose();
+toast.success(
+  "Expense added successfully!",
+  {
+    style: {
+      background: "#f97316",
+      color: "white",
+      borderRadius: "12px"
+    }
+  }
+);
+
+onClose();
 
       } catch (error) {
 

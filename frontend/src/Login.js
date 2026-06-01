@@ -1,6 +1,12 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { FiTrendingUp } from "react-icons/fi";
+
+import {
+  FiTrendingUp,
+  FiEye,
+  FiEyeOff
+} from "react-icons/fi";
+
 import "./Auth.css";
 
 function Login() {
@@ -13,7 +19,73 @@ function Login() {
   const [password, setPassword] =
     useState("");
 
+  // SHOW PASSWORD
+
+  const [showPassword,
+    setShowPassword] =
+    useState(false);
+
+  // VALIDATION ERRORS
+
+  const [errors, setErrors] =
+    useState({});
+
+  // VALIDATION FUNCTION
+
+  const validateForm = () => {
+
+    let newErrors = {};
+
+    // EMAIL VALIDATION
+
+    if (!email.trim()) {
+
+      newErrors.email =
+        "Email is required";
+
+    } else if (
+      !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(email)
+    ) {
+
+      newErrors.email =
+        "Invalid email address";
+
+    }
+
+    // PASSWORD VALIDATION
+
+    if (!password) {
+
+      newErrors.password =
+        "Password is required";
+
+    } else if (
+      password.length < 6
+    ) {
+
+      newErrors.password =
+        "Password must be at least 6 characters";
+
+    }
+
+    setErrors(newErrors);
+
+    return (
+      Object.keys(newErrors)
+        .length === 0
+    );
+
+  };
+
   const handleLogin = async () => {
+
+    // RUN VALIDATION
+
+    if (!validateForm()) {
+
+      return;
+
+    }
 
     try {
 
@@ -21,10 +93,12 @@ function Login() {
         "http://localhost:5000/login",
         {
           method: "POST",
+
           headers: {
             "Content-Type":
               "application/json",
           },
+
           body: JSON.stringify({
             email,
             password,
@@ -37,9 +111,19 @@ function Login() {
 
       if (res.ok) {
 
+        // STORE CURRENT USER
+
         localStorage.setItem(
           "user",
           JSON.stringify(data)
+        );
+
+        // OPTIONAL:
+        // store logged in email separately
+
+        localStorage.setItem(
+          "loggedInEmail",
+          email
         );
 
         navigate("/dashboard");
@@ -52,9 +136,7 @@ function Login() {
 
     } catch (error) {
 
-      alert(
-        "Server not reachable"
-      );
+      alert("Server not reachable");
 
     }
 
@@ -65,11 +147,8 @@ function Login() {
     <div
       className="container-fluid auth-container"
       style={{
-
         background: "#e6f4ef",
-
         minHeight: "100vh"
-
       }}
     >
 
@@ -79,33 +158,21 @@ function Login() {
 
         <div className="col-md-6 left-panel">
 
-          {/* ✅ SMARTSPEND LOGO */}
-
-          <div
-            className="d-flex align-items-center mb-4"
+          <div className=
+            "d-flex align-items-center mb-4"
           >
 
             <div
               style={{
-
                 width: "42px",
-
                 height: "42px",
-
                 background: "#b45309",
-
                 borderRadius: "10px",
-
                 display: "flex",
-
                 alignItems: "center",
-
                 justifyContent: "center",
-
                 color: "white",
-
                 marginRight: "10px"
-
               }}
             >
 
@@ -113,17 +180,13 @@ function Login() {
 
             </div>
 
-            <h5
-              className="fw-bold m-0"
-            >
+            <h5 className="fw-bold m-0">
 
               SmartSpend
 
             </h5>
 
           </div>
-
-          {/* TITLE */}
 
           <h1 className="mt-4 auth-title">
 
@@ -154,16 +217,11 @@ function Login() {
 
           <div
             style={{
-
               background: "white",
-
               padding: "40px",
-
               borderRadius: "20px",
-
               boxShadow:
                 "0px 6px 18px rgba(0,0,0,0.06)"
-
             }}
           >
 
@@ -175,29 +233,132 @@ function Login() {
 
             <p className="text-muted">
 
-              Sign in to continue to your dashboard
+              Sign in to continue
+              to your dashboard
 
             </p>
 
+            {/* EMAIL */}
+
             <input
-              className="form-control mb-3"
+              className={`form-control mb-1 ${
+                errors.email
+                  ? "is-invalid"
+                  : ""
+              }`}
               placeholder="Email"
+              value={email}
               onChange={(e) =>
                 setEmail(e.target.value)
               }
             />
 
-            <input
-              type="password"
-              className="form-control mb-3"
-              placeholder="Password"
-              onChange={(e) =>
-                setPassword(e.target.value)
-              }
-            />
+            {errors.email && (
+
+              <div className=
+                "text-danger mb-2"
+              >
+
+                {errors.email}
+
+              </div>
+
+            )}
+
+            {/* PASSWORD */}
+
+            <div
+              className=
+                "position-relative mb-1"
+            >
+
+              <input
+                type={
+                  showPassword
+                    ? "text"
+                    : "password"
+                }
+                className={`form-control ${
+                  errors.password
+                    ? "is-invalid"
+                    : ""
+                }`}
+                placeholder="Password"
+                value={password}
+                onChange={(e) =>
+                  setPassword(
+                    e.target.value
+                  )
+                }
+              />
+
+              {/* EYE ICON */}
+
+              <span
+                onClick={() =>
+                  setShowPassword(
+                    !showPassword
+                  )
+                }
+                style={{
+                  position: "absolute",
+                  right: "15px",
+                  top: "50%",
+                  transform:
+                    "translateY(-50%)",
+                  cursor: "pointer",
+                  color: "#6b7280"
+                }}
+              >
+
+                {showPassword
+                  ? <FiEyeOff />
+                  : <FiEye />}
+
+              </span>
+
+            </div>
+
+            {errors.password && (
+
+              <div className=
+                "text-danger mb-2"
+              >
+
+                {errors.password}
+
+              </div>
+
+            )}
+
+            {/* FORGOT PASSWORD */}
+
+            <div className="text-end mb-3">
+
+              <span
+                style={{
+                  color: "#f97316",
+                  cursor: "pointer",
+                  fontSize: "14px"
+                }}
+                onClick={() =>
+                  navigate(
+                    "/forgot-password"
+                  )
+                }
+              >
+
+                Forgot Password?
+
+              </span>
+
+            </div>
+
+            {/* LOGIN BUTTON */}
 
             <button
-              className="btn orange-btn w-100"
+              className=
+                "btn orange-btn w-100"
               onClick={handleLogin}
             >
 
@@ -205,7 +366,11 @@ function Login() {
 
             </button>
 
-            <p className="mt-3 text-center">
+            {/* SIGNUP LINK */}
+
+            <p className=
+              "mt-3 text-center"
+            >
 
               Don't have an account?
 

@@ -1,5 +1,7 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import 'react-toastify/dist/ReactToastify.css';
+import { ToastContainer } from 'react-toastify';
 
 import Home from "./Home";
 import Login from "./Login";
@@ -14,9 +16,17 @@ import BudgetPage from "./components/BudgetPage";
 import GoalsPage from "./components/GoalsPage";
 import AIInsights from "./components/AIInsights";
 import Alerts from "./components/Alerts";
+import ForgotPassword from "./components/ForgotPassword";
+import ResetPassword from "./components/ResetPassword";
+
 function App() {
   return (
     <Router>
+        <ToastContainer
+      position="top-right"
+      autoClose={3000}
+    />
+
       <Routes>
 
         {/* Landing Page */}
@@ -48,6 +58,14 @@ function App() {
 <Route
   path="/alerts"
   element={<Alerts />}
+/>
+<Route
+  path="/forgot-password"
+  element={<ForgotPassword />}
+/>
+<Route
+  path="/reset-password/:email"
+  element={<ResetPassword />}
 />
       </Routes>
     </Router>

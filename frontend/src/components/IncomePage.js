@@ -7,6 +7,7 @@ from "react";
 
 import Sidebar from "./Sidebar";
 import AddIncomeModal from "./AddIncomeModal";
+import { toast } from "react-toastify";
 
 function IncomePage() {
 
@@ -46,16 +47,27 @@ function IncomePage() {
   /* DELETE */
 
   const deleteIncome =
-    async (id) => {
+  async (id) => {
 
-      await fetch(
+    await fetch(
 `http://localhost:5000/delete-income/${id}`,
-        { method: "DELETE" }
-      );
+      { method: "DELETE" }
+    );
 
-      fetchIncome();
+    fetchIncome();
 
-    };
+    toast.success(
+      "Income deleted successfully!",
+      {
+        style: {
+          background: "#f97316",
+          color: "white",
+          borderRadius: "12px"
+        }
+      }
+    );
+
+  };
 
   /* TOTAL */
 

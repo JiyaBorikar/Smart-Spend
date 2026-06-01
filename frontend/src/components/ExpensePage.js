@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { toast } from "react-toastify";
 
 import Sidebar from "./Sidebar";
 import AddExpenseModal from "./AddExpenseModal";
@@ -60,6 +61,17 @@ function ExpensePage() {
 
       fetchExpenses();
 
+toast.success(
+  "Expense deleted successfully!",
+  {
+    style: {
+      background: "#f97316",
+      color: "white",
+      borderRadius: "12px"
+    }
+  }
+);
+         
     };
 
   /* TOTAL CALCULATION */

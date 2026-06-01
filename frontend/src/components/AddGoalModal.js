@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { toast } from "react-toastify";
 
 function AddGoalModal({
   onClose,
@@ -58,7 +59,16 @@ function AddGoalModal({
       );
 
       refreshGoals();
-
+       toast.success(
+  "Goal added successfully!",
+  {
+    style: {
+      background: "#f97316",
+      color: "white",
+      borderRadius: "12px"
+    }
+  }
+);
       onClose();
 
     };
